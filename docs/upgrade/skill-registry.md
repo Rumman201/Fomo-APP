@@ -115,6 +115,37 @@
 
 ---
 
+## Phase 10.1 — Final Engineering Overhaul & Cross-Phase Reconciliation Skills (Added in Phase 10.1)
+
+| Skill Name | Path | Discipline | Operational Scope |
+| :--- | :--- | :--- | :--- |
+| **final-system-reconciliation** | `.agents/skills/final-system-reconciliation/SKILL.md` | Chief Systems Architect | Reconcile all phase deliverables, issue registers, architecture decisions, and cross-cutting invariants across Phases 1–9 |
+| **principal-full-stack-overhaul** | `.agents/skills/principal-full-stack-overhaul/SKILL.md` | Principal Full-Stack Engineer | Cross-layer full-stack refinement across Android ViewBinding UI, Room ORM persistence, Retrofit REST, domain services |
+| **final-frontend-polish** | `.agents/skills/final-frontend-polish/SKILL.md` | Executive Frontend & UX Director | Material Design 3 token consistency, layout hierarchy, 48dp touch targets, smooth animations, visual presentation |
+| **release-blocker-remediation** | `.agents/skills/release-blocker-remediation/SKILL.md` | Principal Remediation Engineer | Systematic diagnosis, root-cause isolation, and zero-side-effect fixing of critical defects and release blockers |
+| **cross-system-regression-engineering** | `.agents/skills/cross-system-regression-engineering/SKILL.md` | Principal QA Architect | Comprehensive end-to-end regression validation, contract consistency, and multi-tier test harness execution |
+| **final-ai-agentic-hardening** | `.agents/skills/final-ai-agentic-hardening/SKILL.md` | Principal AI & Agentic Engineer | Deterministic rule bounds, Steadman polynomial calculations, on-device weather heuristics, token-free inference |
+| **final-iot-firmware-hardening** | `.agents/skills/final-iot-firmware-hardening/SKILL.md` | Principal IoT & Embedded Engineer | Ambient telemetry validation, sensor range bounds, IEEE 754 NaN/Infinity guards, micro-batch processing |
+| **final-architecture-and-risk-review** | `.agents/skills/final-architecture-and-risk-review/SKILL.md` | Chief Architect & Risk Lead | Architecture consistency, dependency direction, circular reference elimination, and risk register governance |
+| **release-candidate-preparation** | `.agents/skills/release-candidate-preparation/SKILL.md` | Principal Release Engineering Lead | Release candidate compilation, ProGuard/R8 verification, APK artifact hashing, and production readiness certification |
+
+---
+
+## Phase 10.2 — Independent Release Verification & Production Readiness Skills (Added in Phase 10.2)
+
+| Skill Name | Path | Discipline | Operational Scope |
+| :--- | :--- | :--- | :--- |
+| **independent-release-assessment** | `.agents/skills/independent-release-assessment/SKILL.md` | Chief Release Quality Officer | Independent release evaluation, evidence verification, 30 quality gates audit, release disposition |
+| **immutable-artifact-verification** | `.agents/skills/immutable-artifact-verification/SKILL.md` | Independent Artifact Auditor | Commit pinning, artifact digest computation, dependency lockfile consistency, test-to-binary mapping |
+| **production-readiness-review** | `.agents/skills/production-readiness-review/SKILL.md` | Principal SRE / Production Lead | Operational architecture evaluation, capacity bounds, SLO metrics audit, deployment safety, runbooks |
+| **final-security-assurance** | `.agents/skills/final-security-assurance/SKILL.md` | Principal Security Reviewer | Phase 6 security control re-verification, Keystore encryption, transport pinning, residual risk audit |
+| **final-reliability-certification** | `.agents/skills/final-reliability-certification/SKILL.md` | Principal Reliability Architect | Load verification, fault injection testing, circuit breaker recovery, offline-first fallback validation |
+| **release-gate-governance** | `.agents/skills/release-gate-governance/SKILL.md` | Quality Governance Lead | 30 release gates evaluation, evidence sufficiency auditing, risk acceptance governance, no-go policy |
+| **operational-handoff-engineering** | `.agents/skills/operational-handoff-engineering/SKILL.md` | Operations & Maintenance Lead | Runbook verification, architecture handoff, deployment instructions, rollback execution protocols |
+| **final-audit-evidence-packaging** | `.agents/skills/final-audit-evidence-packaging/SKILL.md` | Release Audit Specialist | Test result indexing, evidence integrity validation, version mapping, release report synthesis |
+
+---
+
 ## Domain Specialist Activation Note
 - **IoT Device Engineering**: *Deactivated / Omitted*. The reconnaissance audit confirmed this project is an Android mobile weather client with zero hardware, microcontroller, or embedded telemetry requirements. No artificial hardware requirements are introduced.
 - **Visual Browser QA**: *Adapted for Android*. Converted into mobile layout and accessibility testing guidelines (`android-ui-ux-engineering`).

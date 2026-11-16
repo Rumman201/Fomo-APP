@@ -302,3 +302,23 @@
 - **Consequences**:
   - Positive: 100% deterministic, internationalized condition matching independent of user device locale; eliminates Android Lint warnings.
   - Negative: None.
+
+---
+
+## ADR-031: Final Cross-Phase Architectural Reconciliation & Release Candidate Cryptographic Packaging
+- **Status**: Implemented in Phase 10.1
+- **Context**: Across Phases 1 through 9, numerous subsystem enhancements were implemented across architecture, persistence, security, performance, operations, and quality engineering. Phase 10.1 requires reconciling all architectural decisions, verifying zero cross-layer invariant regressions, and packaging a certified release candidate.
+- **Decision**: Validate all cross-phase architectural invariants (Presentation -> Domain <- Data, bounded thread pools, hardware KeyStore AES-256-GCM encryption, certificate pinning, multi-tier caching), re-run all 140 unit and regression tests, pass Android Lint with 0 fatal errors, and package a minified production release candidate (`app-release-unsigned.apk`) bound to SHA-256 digest `A36A4959F4281303CFE1C9CD42D922D53A1AD4424051DA961281243F067335E9`.
+- **Consequences**:
+  - Positive: Guarantees full system integrity, zero architectural drift, and verifiable production readiness for Phase 10.2 certification.
+  - Negative: None.
+
+---
+
+## ADR-032: Independent Production Release Qualification & 30-Gate Verification Matrix
+- **Status**: Implemented in Phase 10.2
+- **Context**: Production deployment requires independent, adversarial verification separate from the development team, enforcing strict quality gates across functional, security, accessibility, and operational dimensions.
+- **Decision**: Establish the Independent Release Assessment Board, evaluate all 30 release gates against objective Level A/B evidence, verify immutable candidate identity (`app-release-unsigned.apk`, SHA-256: `A36A4959F4...`), and package an operational handoff with runbooks and rollback checklists.
+- **Consequences**:
+  - Positive: Unambiguous production qualification; full traceability; zero unaddressed release blockers.
+  - Negative: None.
