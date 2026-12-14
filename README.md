@@ -1,8 +1,8 @@
-# Fomo — Android Weather Application
+# Fomo · Android weather forecasts
 
-A modern Android weather application delivering real-time weather forecasts, hourly projections, and atmospheric metrics.
+Fomo displays current conditions and hourly forecasts. The app keeps local weather data in Room so the forecast screen can reuse saved observations when connectivity changes.
 
----
+[Android module](app/) · [Unit tests](app/src/test/) · [Operations](docs/operations/) · [Architecture notes](docs/upgrade/)
 
 ## 1. Prerequisites
 
@@ -52,18 +52,10 @@ The compiled APK will be located at:
 
 ---
 
-## 4. Architecture Overview
+## 4. How a forecast reaches the screen
 
-Fomo implements Google's official Android Architecture Guide and Clean Architecture principles:
-- **Presentation Layer**:
-  - `com.example.fomo.ui.main`: UI controllers (`MainActivity`) using Jetpack ViewBinding.
-  - `com.example.fomo.ui.viewmodel`: Reactive `WeatherViewModel` exposing immutable `WeatherUiState` via `LiveData`.
-  - `com.example.fomo.ui.adapter`: `HourlyAdapter` extending `ListAdapter` with asynchronous `DiffUtil` calculation and `WeatherIconMapper`.
-- **Domain Layer**:
-  - `com.example.fomo.domain.model`: Pure, immutable domain entities (`Hourly`, `CurrentWeather`, `WeatherForecast`).
-  - `com.example.fomo.domain.repository`: Abstract `WeatherRepository` contracts.
-- **Data Layer**:
-  - `com.example.fomo.data.repository`: `InMemoryWeatherRepository` with clean background/main executor dispatching (preparing for Phase 3's Open-Meteo REST API and Room offline DB).
-- **Dependencies**: 100% centralized in `gradle/libs.versions.toml`.
+1. [MainActivity](app/src/main/java/com/example/fomo/ui/main/MainActivity.java) renders the forecast and handles user interaction.
+2. [WeatherViewModel](app/src/main/java/com/example/fomo/ui/viewmodel/WeatherViewModel.java) coordinates requests through the [weather repository interface](app/src/main/java/com/example/fomo/domain/repository/WeatherRepository.java).
+3. [OfflineFirstWeatherRepository](app/src/main/java/com/example/fomo/data/repository/OfflineFirstWeatherRepository.java) coordinates cached and remote weather data. [FomoDatabase](app/src/main/java/com/example/fomo/data/local/database/FomoDatabase.java) defines the Room database.
 
-For full transformation documentation and architecture decision records, see [`docs/upgrade/`](docs/upgrade/).
+For a manual check, open a forecast while online. Revisit the same location offline, then reconnect and check that the screen refreshes. Test a location with no cached forecast separately.
